@@ -19,6 +19,7 @@
    ```bash
    git switch main && git push origin main
    ```
+
 2. **强制对齐触发构建**：触发分支通过 `reset --hard` 镜像级对齐主干并强推（**严禁常规 merge**）：
    ```bash
    git switch <service_branch> && git reset --hard main && git push origin <service_branch> --force && git switch main
