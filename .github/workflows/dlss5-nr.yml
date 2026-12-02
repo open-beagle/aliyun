@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  DLSS5_NR_VERSION: "0.1.0"
+  DLSS5_NR_VERSION: "0.1.1"
   IMAGE_NAME: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
 
 # DLSS 5 Neural Rendering (Linux Vulkan direct-snippet) verification base image

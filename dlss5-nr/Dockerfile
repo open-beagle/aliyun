@@ -11,7 +11,7 @@ FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TZ=Asia/Shanghai
-ARG DLSS5_NR_VERSION="0.1.0"
+ARG DLSS5_NR_VERSION="0.1.1"
 ARG RECIPE_REPO="https://github.com/fernandaspets/dlss5-nr-recipe.git"
 ARG RECIPE_SHA="e0a62950767709bcbd2f6f29ba4afe9b075a2933"
 ARG GE_PROTON_URL="https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-9/GE-Proton11-9-x86_64.tar.gz"
@@ -82,11 +82,14 @@ RUN x86_64-w64-mingw32-g++ -std=c++17 -O2 -Wno-cast-function-type -Wno-attribute
       -I/usr/include -static /tmp/recipe/src/nvngx.dll_gate4.cpp -o /work/nvngx.dll_gate4.exe
 
 # 5. The runner + prefix setup + optical-flow / frame helpers.
+#    Allow verified NVIDIA-signed runtimes (310.8.0.0 & 310.9.16.0) or explicit EXPECT_SHA override.
+COPY patch_run_gate.py /tmp/patch_run_gate.py
 RUN set -eux; \
     cp -r /tmp/recipe/scripts/. /work/; \
+    python3 /tmp/patch_run_gate.py; \
     chmod +x /work/setup_prefix.sh /work/run_gate.sh /work/render_film.sh; \
     mkdir -p /work/srbin /work/out /work/frames /work/runtime; \
-    rm -rf /tmp/recipe
+    rm -rf /tmp/recipe /tmp/patch_run_gate.py
 
 WORKDIR /work
 ENTRYPOINT ["/work/run_gate.sh"]
