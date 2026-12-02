@@ -11,7 +11,7 @@ FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TZ=Asia/Shanghai
-ARG DLSS5_NR_VERSION="0.1.1"
+ARG DLSS5_NR_VERSION="0.1.2"
 ARG RECIPE_REPO="https://github.com/fernandaspets/dlss5-nr-recipe.git"
 ARG RECIPE_SHA="e0a62950767709bcbd2f6f29ba4afe9b075a2933"
 ARG GE_PROTON_URL="https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-9/GE-Proton11-9-x86_64.tar.gz"

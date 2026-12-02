@@ -27,3 +27,14 @@ fi"""
 
 assert old in s, "target sha check block not found in /work/run_gate.sh"
 p.write_text(s.replace(old, new, 1), encoding="utf-8", newline="\n")
+
+# Fix setup_prefix.sh SIGPIPE under `set -euo pipefail` when listing system32
+sp = Path("/work/setup_prefix.sh")
+ss = sp.read_text(encoding="utf-8")
+old_ls = 'ls -la "$S" | head -20'
+assert old_ls in ss, "target ls | head line not found in /work/setup_prefix.sh"
+sp.write_text(
+    ss.replace(old_ls, 'echo "[prefix] files: $(ls -1 "$S" | wc -l)"', 1),
+    encoding="utf-8",
+    newline="\n",
+)
