@@ -40,12 +40,12 @@ git switch sub2api ;`
 
 ## 📌 概述与镜像构建说明
 
-本目录用于构建 Sub2API 镜像，基于官方镜像 `weishaw/sub2api:0.2.29` 补充维护者标签与 `Asia/Shanghai` 时区配置的轻量构建模式（上游自 `v0.2.27` 起已原生合入 PR #9073 修复 Grok 调度精简缓存丢失 `subscription_tier` 的问题，无需额外源码补丁）。
+本目录用于构建 Sub2API 镜像，基于官方镜像 `weishaw/sub2api:0.2.30` 补充维护者标签与 `Asia/Shanghai` 时区配置的轻量构建模式（上游自 `v0.2.27` 起已原生合入 PR #9073 修复 Grok 调度精简缓存丢失 `subscription_tier` 的问题，无需额外源码补丁）。
 
-GitHub Actions 工作流位于 [`.github/workflows/sub2api.yml`](../.github/workflows/sub2api.yml)，推送 `sub2api` 分支或手动触发工作流时执行构建。当前构建版本为 `0.2.29`，会构建 `linux/amd64` 和 `linux/arm64` 镜像，并推送到：
+GitHub Actions 工作流位于 [`.github/workflows/sub2api.yml`](../.github/workflows/sub2api.yml)，推送 `sub2api` 分支或手动触发工作流时执行构建。当前构建版本为 `0.2.30`，会构建 `linux/amd64` 和 `linux/arm64` 镜像，并推送到：
 
-- `registry.cn-qingdao.aliyuncs.com/wod/sub2api:0.2.29`
-- `registry.cn-qingdao.aliyuncs.com/wod/sub2api:0.2.29-amd64`
-- `registry.cn-qingdao.aliyuncs.com/wod/sub2api:0.2.29-arm64`
+- `registry.cn-qingdao.aliyuncs.com/wod/sub2api:0.2.30`
+- `registry.cn-qingdao.aliyuncs.com/wod/sub2api:0.2.30-amd64`
+- `registry.cn-qingdao.aliyuncs.com/wod/sub2api:0.2.30-arm64`
 
 其中不带架构后缀的版本标签为多平台镜像，可按运行环境自动选择架构。构建完成后，工作流会自动连接 Kubernetes 集群，通过 `kubectl set image` 滚动更新 `verdantflare-team` 命名空间下的 `deployment/sub2api` 服务并等待就绪。
