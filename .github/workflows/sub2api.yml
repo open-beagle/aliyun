@@ -11,7 +11,7 @@ concurrency:
   group: sub2api-release
   cancel-in-progress: false
 env:
-  BUILD_VERSION: 0.2.30
+  BUILD_VERSION: 0.2.32
   SOURCE_IMAGE: weishaw/sub2api
   TARGET_REGISTRY: registry.cn-qingdao.aliyuncs.com/wod/sub2api
 jobs:
